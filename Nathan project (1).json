@@ -1,0 +1,507 @@
+{
+  "name": "Nathan project",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8822d50e-3371-45e7-805d-5e9bb166960a",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "url": "https://internal.users.n8n.cloud/webhook/custom-erp",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "unique_id",
+              "value": "8c4ce0ef385d519b82764ae9521c6e3c"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "c73a7a20-f1b6-4b73-8cfa-756c3af0cbd0",
+      "name": "HTTP Request",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "DZrigyiseIkZyeeD",
+          "name": "Header Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appNytAzOFkoTCiA7",
+          "mode": "list",
+          "cachedResultName": "Shazia Base",
+          "cachedResultUrl": "https://airtable.com/appNytAzOFkoTCiA7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblwRAbo6OFo2H5S6",
+          "mode": "list",
+          "cachedResultName": "main_table",
+          "cachedResultUrl": "https://airtable.com/appNytAzOFkoTCiA7/tblwRAbo6OFo2H5S6"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "orderID": "={{ $json.orderID }}",
+            " customerID": "={{ $json.customerID }}",
+            " orderPrice": "={{ $json.orderPrice }}",
+            " employeeName": "={{ $json.employeeName }}",
+            " orderStatus": "={{ $json.orderStatus }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ],
+          "schema": [
+            {
+              "id": "orderID",
+              "displayName": "orderID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " customerID",
+              "displayName": " customerID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " employeeName",
+              "displayName": " employeeName",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " orderPrice",
+              "displayName": " orderPrice",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " orderStatus",
+              "displayName": " orderStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "f006c29a-3264-4641-890c-370d75fa5188",
+      "name": "main_table",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "5ZqXRt1lSDoVdl1G",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appNytAzOFkoTCiA7",
+          "mode": "list",
+          "cachedResultName": "Shazia Base",
+          "cachedResultUrl": "https://airtable.com/appNytAzOFkoTCiA7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblizQhr4uudCaTlp",
+          "mode": "list",
+          "cachedResultName": "booked_table",
+          "cachedResultUrl": "https://airtable.com/appNytAzOFkoTCiA7/tblizQhr4uudCaTlp"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            " employeeName": "={{ $('HTTP Request').item.json.employeeName }}",
+            " orderStatus": "={{ $json[\" orderStatus\"] }}",
+            "orderID": "={{ $json.orderID }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "orderID",
+              "displayName": "orderID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " employeeName",
+              "displayName": " employeeName",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " orderStatus",
+              "displayName": " orderStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1248,
+        -112
+      ],
+      "id": "5108c686-b96a-4e56-8e5e-a62d962e6dd7",
+      "name": "booked_table",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "5ZqXRt1lSDoVdl1G",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2e9f6255-4a80-40aa-aac7-811fe4d114c6",
+              "leftValue": "={{ $('main_table').item.json.fields[\" orderStatus\"] }}",
+              "rightValue": "booked",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        0
+      ],
+      "id": "0db429b3-d1f7-488c-9915-b7cc25d5b202",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appNytAzOFkoTCiA7",
+          "mode": "list",
+          "cachedResultName": "Shazia Base",
+          "cachedResultUrl": "https://airtable.com/appNytAzOFkoTCiA7"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblth8gn443kG56ki",
+          "mode": "list",
+          "cachedResultName": "processing_table",
+          "cachedResultUrl": "https://airtable.com/appNytAzOFkoTCiA7/tblth8gn443kG56ki"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "orderID": "={{ $json.orderID }}",
+            " employeeName": "={{ $json.employeeName }}",
+            " orderStatus": "={{ $json[\" orderStatus\"] }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "orderID",
+              "displayName": "orderID",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " employeeName",
+              "displayName": " employeeName",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": " orderStatus",
+              "displayName": " orderStatus",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        1248,
+        64
+      ],
+      "id": "3f23f845-ecf4-4381-aefc-37e5527741df",
+      "name": "processing_table1",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "5ZqXRt1lSDoVdl1G",
+          "name": "Airtable Personal Access Token account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "let items = $input.all();\nlet totalBooked = items.length;\nlet bookedSum = 0;\n\nfor (let i=0; i < items.length; i++) { \n  bookedSum = bookedSum + items[i].json.fields.orderID;\n}\n\nreturn [{ json: {totalBooked, bookedSum} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1504,
+        64
+      ],
+      "id": "157a7c60-f8de-48fa-b5c3-d1b5c938ba46",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={ \n  \n\"orderID\":{{ $json.fields.orderID }},\n\n\"customerID\" :{{ $json.fields[\" customerID\"] }},\n\n\"employeeName\" :\"{{ $json.fields[\" employeeName\"] }}\" ,\n\n\"orderPrice\": {{ $json.fields[\" orderPrice\"] }} ,\n\n\" orderStatus\" : \"{{ $json.fields[\" orderStatus\"] }}\"\n\n  \n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        624,
+        0
+      ],
+      "id": "300ed305-f444-4836-88dd-5f9c294de692",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "authentication": "webhook",
+        "content": "=This week we've {{$json[\"totalBooked\"]}} booked orders with a total value of {{$json[\"bookedSum\"]}}. My Unique ID: {{ $('HTTP Request').params[\"headerParameters\"][\"parameters\"][0][\"value\"] }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.discord",
+      "typeVersion": 2,
+      "position": [
+        1712,
+        64
+      ],
+      "id": "f81c2276-2b72-48a2-b55b-36be828d99b0",
+      "name": "Discord",
+      "webhookId": "de2a1cc2-4d4b-41ec-ab87-748dc562e364",
+      "credentials": {
+        "discordWebhookApi": {
+          "id": "3cYP7XmymN3aBqKv",
+          "name": "Discord Webhook account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "main_table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "main_table": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "booked_table",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "processing_table1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Discord",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "processing_table1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "5a04bb65-2ddc-4c2b-b879-e6110ff84ca6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "09047e9ca4f3afc3d2345493d5610988151d617a5a26d495ed7eb23f23a42f21"
+  },
+  "id": "k8ZogJZYOQ1H1W6c",
+  "tags": []
+}
